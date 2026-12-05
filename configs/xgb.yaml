@@ -1,0 +1,64 @@
+seed: 42
+model: xgb
+output_dir: outputs/xgb
+
+data:
+  dir: data
+  train_period: "2015-2020"
+  test_period: "2021-2024"
+  stations_file: Coor_HII_495sta.csv
+  sample_submission: sample_submission.csv
+  test_obs: null  # path to a wide HII gauge file for 2021-2024, if you have one
+
+split:
+  val_fraction: 0.2  # last 20% of training hours
+
+features:
+  base_columns: [gsmap, temperature, humidity, pressure]
+  time_columns: [hour_sin, hour_cos, weekday_sin, weekday_cos, month_sin, month_cos]
+  sequence_columns: [temperature, humidity, pressure, gsmap]
+  lags: [24, 48, 168]  # hours
+  rolling_window: 24  # hours
+  fft:
+    enabled: true
+    window: 24  # hours
+    n_components: 2
+
+xgb:
+  early_stopping_rounds: 20
+  verbose_every: 50
+  params:
+    n_estimators: 1000
+    learning_rate: 0.03
+    max_depth: 8
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.5
+    reg_lambda: 1.0
+    tree_method: hist
+
+baselines:
+  n_quantiles: 1000
+
+postprocess:
+  zero_below: 0.1
+  round_decimals: 1
+
+dry_run:
+  n_stations: 20
+  n_train_hours: 200
+  n_test_hours: 48
+  overrides:
+    features:
+      lags: [1, 2]
+      rolling_window: 4
+      fft:
+        window: 8
+    xgb:
+      early_stopping_rounds: 2
+      verbose_every: false
+      params:
+        n_estimators: 5
+        max_depth: 3
+    baselines:
+      n_quantiles: 50

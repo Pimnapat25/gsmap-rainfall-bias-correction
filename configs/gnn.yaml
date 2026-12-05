@@ -1,0 +1,60 @@
+seed: 42
+model: gnn
+output_dir: outputs/gnn
+
+data:
+  dir: data
+  train_period: "2015-2020"
+  test_period: "2021-2024"
+  stations_file: Coor_HII_495sta.csv
+  sample_submission: sample_submission.csv
+  test_obs: null  # path to a wide HII gauge file for 2021-2024, if you have one
+
+split:
+  val_fraction: 0.2  # last 20% of training hours
+
+graph:
+  k_neighbors: 12
+  sigma: 0.09  # degrees
+
+gnn:
+  node_features: [gsmap, temperature, pressure, humidity, hour_sin, hour_cos, doy_sin, doy_cos]
+  hidden_dim: 64
+  heads: 4
+  dropout: 0.1
+  use_edge_weight: true  # false reproduces the original run, where edge weights had no effect
+
+train:
+  device: auto
+  amp: true  # only used on CUDA
+  batch_size: 4  # hourly graphs per step
+  lr: 3.0e-5
+  weight_decay: 1.0e-6
+  max_epochs: 100
+  early_stop_patience: 10
+  min_delta: 1.0e-5
+
+baselines:
+  n_quantiles: 1000
+
+postprocess:
+  zero_below: 0.1
+  round_decimals: 1
+
+dry_run:
+  n_stations: 20
+  n_train_hours: 200
+  n_test_hours: 48
+  overrides:
+    graph:
+      k_neighbors: 4
+      sigma: 1.0
+    gnn:
+      hidden_dim: 8
+      heads: 2
+    train:
+      device: cpu
+      max_epochs: 2
+      lr: 1.0e-3
+    baselines:
+      n_quantiles: 50
