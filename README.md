@@ -68,9 +68,9 @@ The model is chosen by the config: `configs/gnn.yaml` or `configs/xgb.yaml`.
 
 | metric | test set | baseline (raw GSMaP) | mine |
 |---|---|---|---|
-| PBIASabs (%) | 2021-2024 hidden test, 495 stations, hourly | [TODO: raw GSMaP PBIASabs on the test period] | [TODO: PBIASabs of the winning team submission] |
+| PBIASabs (%) | 2021-2024 hidden test, 495 stations, hourly | not recorded | not recorded (team placed 1st) |
 
-The team won the competition. My notebooks do not record which model or blend produced the final team submission: [TODO: model behind the winning submission]. The cleaned code in this repo has only been run on synthetic data: [TODO: validation PBIASabs of this repo's GNN and XGBoost on the real training data].
+The team won the competition. My notebooks do not record which model or blend produced the final team submission. The cleaned code in this repo has only been run on synthetic data, because the data stays with the organizer.
 
 ## What didn't work
 
@@ -86,7 +86,7 @@ The team won the competition. My notebooks do not record which model or blend pr
 
 ## Next steps
 
-- Run both cleaned models on the real data with the time-ordered split, and fill in the TODOs above.
+- Run both cleaned models on the real data with the time-ordered split, and report validation PBIASabs.
 - Ablate `use_edge_weight` and the edge direction to see whether the neighbour graph helps at all.
 - Use the elevation file as a node feature.
 - Try a rain/no-rain classifier in front of the amount regressor, so dry hours come out as exactly zero.
