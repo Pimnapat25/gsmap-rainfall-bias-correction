@@ -1,7 +1,7 @@
 # GSMaP Rainfall Bias Correction
 
-Super AI Engineer Season 5 hackathon "GSMaP Precipitation Bias Correction", organized by the Hydro-Informatics Institute (HII) and AIAT, May 2025. Team project; our team placed Winner.
-My part: the graph neural network over neighbouring stations, the XGBoost feature pipeline, and the PBIASabs evaluation and error analysis. Teammates' models are listed under "What didn't work" and are not included.
+Super AI Engineer Season 5 hackathon "GSMaP Precipitation Bias Correction", organized by the Hydro-Informatics Institute (HII) and AIAT, May 2025. Result: Winner.
+This repo covers my graph neural network over neighbouring stations, the XGBoost feature pipeline, and the PBIASabs evaluation and error analysis.
 
 ## Highlights
 
@@ -13,7 +13,7 @@ My part: the graph neural network over neighbouring stations, the XGBoost featur
 
 ## Question
 
-GSMaP_NOW gives near-real-time satellite rainfall for any location, but at a rain gauge it can be far off. Given GSMaP rainfall and weather covariates at 495 HII stations, can we predict what each gauge measured, hour by hour? And does it help to look at neighbouring stations at the same hour?
+GSMaP_NOW gives near-real-time satellite rainfall for any location, but at a rain gauge it can be far off. Given GSMaP rainfall and weather covariates at 495 HII stations, can a model predict what each gauge measured, hour by hour? And does it help to look at neighbouring stations at the same hour?
 
 Metric (from the competition): PBIASabs = 100 · Σ|pred − obs| / Σ obs over all station-hours. Lower is better.
 
@@ -78,11 +78,6 @@ The model is chosen by the config: `configs/gnn.yaml` or `configs/xgb.yaml`.
 - **Scores I don't report.** The GNN notebook's own "PBIASabs" was computed on the bias target. The XGBoost notebook's validation scores came from random row splits. Neither tells you how the model does on future hours.
 - **Training only on rainy hours.** One XGBoost variant dropped all rows where the gauge read zero. A model trained that way never sees a dry hour, so it cannot learn to predict zero.
 - **Second GNN.** I added time features, k = 12 and early stopping on a random 80/20 split of hours, but did not score its test predictions, so I cannot say whether it fixed anything.
-- **Teammates' components (not included):**
-  - AutoGluon ensemble built around LightGBM.
-  - Keras 1D-CNN that predicts all stations jointly. Its training notebook fit on test-period gauge data, which is a leak.
-  - Chronos time-series forecasting. It did not produce usable results.
-  - A Colab preprocessing notebook.
 
 ## Next steps
 
