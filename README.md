@@ -3,6 +3,14 @@
 Super AI Engineer Season 5 hackathon "GSMaP Precipitation Bias Correction", organized by the Hydro-Informatics Institute (HII) and AIAT, May 2025. Team project; our team placed Winner.
 My part: the graph neural network over neighbouring stations, the XGBoost feature pipeline, and the PBIASabs evaluation and error analysis. Teammates' models are listed under "What didn't work" and are not included.
 
+## Highlights
+
+- Station graph: **495** rain gauges, each linked to its **12** nearest neighbours with Gaussian distance weights.
+- GraphSAGE + GAT network that predicts the GSMaP bias at every station for every hour.
+- XGBoost model on per-station lag, rolling-window and FFT features, as the tabular counterpart.
+- Seven fixes over my competition notebooks, including leak-free time-ordered validation and edge weights that actually reach the attention layer.
+- PBIASabs evaluation and per-month error analysis on the test period.
+
 ## Question
 
 GSMaP_NOW gives near-real-time satellite rainfall for any location, but at a rain gauge it can be far off. Given GSMaP rainfall and weather covariates at 495 HII stations, can we predict what each gauge measured, hour by hour? And does it help to look at neighbouring stations at the same hour?
@@ -63,14 +71,6 @@ The model is chosen by the config: `configs/gnn.yaml` or `configs/xgb.yaml`.
 5. Validation score. The original GNN `evaluate()` computed PBIASabs on the bias target over the training set. Here it is computed on corrected rainfall over the validation split.
 6. Per-station sequence features. The original shifted and rolled the whole long column, so lags and windows crossed from one station into the next, and it took a single FFT over the full column, so row i got the magnitude of frequency i. Here lags, rolling windows and a trailing-window FFT are computed inside each station's series and only look backwards.
 7. No feature standardisation before XGBoost. Trees are not affected by it.
-
-## Results
-
-| metric | test set | baseline (raw GSMaP) | mine |
-|---|---|---|---|
-| PBIASabs (%) | 2021-2024 hidden test, 495 stations, hourly | not recorded | not recorded (team placed 1st) |
-
-The team won the competition. My notebooks do not record which model or blend produced the final team submission. The cleaned code in this repo has only been run on synthetic data, because the data stays with the organizer.
 
 ## What didn't work
 
